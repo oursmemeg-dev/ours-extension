@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>OURS Radar</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="popup-wrap">
+      <header class="row between">
+        <div class="row" style="gap: 6px">
+          <span class="brand">⚡ OURS RADAR</span>
+          <span id="envBadge" class="tag">Testnet</span>
+        </div>
+        <div class="row" style="gap: 5px">
+          <button id="openTerminalBtn" type="button" class="btn-outline btn-xs">侧边栏终端</button>
+          <button id="refreshBtn" type="button" class="btn-outline btn-xs">刷新</button>
+        </div>
+      </header>
+
+      <section class="kpi-grid">
+        <div class="kpi">
+          <span class="kpi-label">金库可用 USDC</span>
+          <span id="vaultUsdc" class="kpi-val">—</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">未实现总盈亏</span>
+          <span id="netPnl" class="kpi-val">—</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">0-Gas 会话</span>
+          <span id="sessionState" class="kpi-val">—</span>
+        </div>
+      </section>
+
+      <!-- 1-Click Pairing / Active Session Card -->
+      <section id="sessionBannerCard" class="card col" style="gap: 7px; border-color: rgba(255, 210, 31, 0.45)">
+        <div class="row between">
+          <b id="sessionBannerTitle" style="font-size: 12.5px">⚡ 开启侧边栏 0-Gas 秒开秒平</b>
+          <span id="walletShortTag" class="muted">未连接</span>
+        </div>
+        <span id="sessionBannerDesc" class="muted">无需手动复制地址与 API Key：在网页端一次签名即可自动同步钱包并开启 ~250ms 0-Gas 下单与通知栏救仓。</span>
+        <div class="row" style="gap: 6px; flex-wrap: wrap">
+          <button id="oneClickPairBtn" type="button" class="btn" style="flex: 2">⚡ 一键连接并授权 0-Gas</button>
+          <button id="pauseLocalBtn" type="button" class="btn-outline btn-xs" style="display: none">暂停免签</button>
+          <button id="killSessionBtn" type="button" class="btn-outline btn-xs btn-danger">链上吊销</button>
+        </div>
+        <div id="popupActionMsg" style="display: none"></div>
+      </section>
+
+      <!-- Claimable Dividend / LossMining / Funding Summary -->
+      <section id="rewardsCard" class="card col" style="gap: 6px; display: none">
+        <div class="row between">
+          <b>🎁 待领分红 · 挖矿 · 资金费</b>
+          <button id="claimNowBtn" type="button" class="btn-outline btn-xs">一键去领取 ↗</button>
+        </div>
+        <div id="rewardsText" class="muted"></div>
+      </section>
+
+      <section class="card col">
+        <div class="row between">
+          <b>实时持仓与强平雷达</b>
+          <span id="posCount" class="muted">0 仓位</span>
+        </div>
+        <div id="posList" class="col">
+          <span class="muted">点击上方「一键连接并授权 0-Gas」或在网页端同步钱包后自动监控</span>
+        </div>
+      </section>
+
+      <section class="card col">
+        <div class="row between">
+          <b>侧边栏极速看盘</b>
+          <span class="muted">快捷键 Alt+O</span>
+        </div>
+        <div id="quickMarkets" class="market-pills" aria-live="polite">
+          <span class="muted">正在加载市场…</span>
+        </div>
+      </section>
+
+      <details class="card">
+        <summary style="cursor: pointer; font-weight: 600; font-size: 12px">高级与手动设置（零主私钥 · 仅存本地）</summary>
+        <div class="col" style="margin-top: 10px; gap: 8px">
+          <label class="col">
+            <span class="muted">网络环境</span>
+            <select id="envSelect">
+              <option value="testnet">BSC Testnet (97)</option>
+              <option value="mainnet">BSC Mainnet (56)</option>
+            </select>
+          </label>
+          <label class="col">
+            <span class="muted">监控钱包地址（0x...，网页端可一键自动同步）</span>
+            <input id="walletInput" placeholder="0x..." spellcheck="false" autocomplete="off" />
+          </label>
+          <label class="col">
+            <span class="muted">只读 API Key（mpk_...，可选）</span>
+            <input id="apiKeyInput" type="password" placeholder="mpk_..." spellcheck="false" autocomplete="off" />
+          </label>
+          <label class="col">
+            <span class="muted">手动导入配对码（ours_pair_v1_...，可选兜底）</span>
+            <div class="row" style="gap: 5px">
+              <input id="pairTokenInput" placeholder="ours_pair_v1_..." spellcheck="false" autocomplete="off" />
+              <button id="importTokenBtn" type="button" class="btn-outline btn-xs">导入</button>
+            </div>
+          </label>
+          <label class="row" style="cursor: pointer">
+            <input id="radarToggle" type="checkbox" checked style="width: auto" />
+            <span class="muted">开启 X / DexScreener / GMGN / TradingView 雷达与防误卖提醒</span>
+          </label>
+          <div class="row" style="gap: 6px">
+            <button id="saveBtn" type="button" class="btn" style="flex: 1">保存设置</button>
+            <button id="pairAgentBtn" type="button" class="btn-outline">打开 /agent 页 ↗</button>
+          </div>
+          <span id="saveMsg" class="muted"></span>
+        </div>
+      </details>
+    </main>
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>

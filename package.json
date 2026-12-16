@@ -1,0 +1,14 @@
+{
+  "name": "ours-extension",
+  "version": "1.1.0",
+  "description": "Official Chrome Manifest V3 extension for OURS (ours.meme) — X/DexScreener/GMGN/BscScan token radar, Chrome Side Panel 50x perp launcher, live position PnL badge, <=5% liquidation alerts, and 1-click AI TradingSession kill-switch.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "icons": "node ./scripts/generate-icons.mjs",
+    "pack": "node ./scripts/pack-zip.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
