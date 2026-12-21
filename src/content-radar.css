@@ -1,0 +1,5 @@
+/* Host container reset for closed Shadow DOM radar elements (actual UI styles live inside closed Shadow Roots) */
+[data-ours-radar-host],
+[data-ours-tweet-host] {
+  display: block;
+}

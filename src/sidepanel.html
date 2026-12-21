@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>OURS Side Panel</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="sidepanel-shell" style="overflow-y: auto">
+      <header class="sidepanel-bar">
+        <div class="row" style="gap: 6px; flex-wrap: wrap">
+          <span class="brand" style="font-size: 13.5px">⚡ OURS TERMINAL</span>
+          <span id="spEnvTag" class="tag">Mainnet</span>
+          <span id="spSessionBadge" class="tag">Unpaired</span>
+        </div>
+        <button id="spRefreshBtn" type="button" class="btn-outline btn-xs">Refresh</button>
+      </header>
+
+      <div class="col" style="padding: 11px; gap: 10px">
+        <div class="seg-tabs" role="tablist">
+          <button type="button" class="seg-tab active" data-cat="pinned">Majors</button>
+          <button type="button" class="seg-tab" data-cat="rwa">Gold &amp; RWA</button>
+          <button type="button" class="seg-tab" data-cat="meme">Hot Memes</button>
+        </div>
+
+        <div id="spMarketTabs" class="market-pills"></div>
+
+        <section id="spImportBox" class="card col" style="display: none; border-color: var(--accent)">
+          <b style="color: var(--accent)">Unlisted BSC Token Detected</b>
+          <span id="spImportAddr" class="muted" style="word-break: break-all"></span>
+          <p class="muted" style="margin: 0">This token does not have a perpetual market on OURS yet. Launch an isolated up-to-50x OLP market in 1 click and earn creator revenue share.</p>
+          <button id="spCreatePoolBtn" type="button" class="btn">⚡ Open Window to Create 50x Perp Market</button>
+        </section>
+
+        <section id="spMarketCard" class="card col" style="gap: 9px">
+          <div class="row between" style="flex-wrap: wrap; gap: 6px">
+            <div class="row" style="gap: 6px; flex-wrap: wrap">
+              <b id="spSym" style="font-size: 17px">BTC</b>
+              <span id="spLevTag" class="tag ok">50x</span>
+              <span id="spFeeTag" class="tag">Ultra-Low Fee</span>
+              <span id="spSessionWindowTag" class="tag ok">24x7 Open</span>
+            </div>
+            <span id="spPrice" class="kpi-val" style="font-size: 17px; color: var(--accent)">—</span>
+          </div>
+
+          <div id="spRwaNotice" class="banner-warn" style="display: none"></div>
+          <div id="spIncentiveGuardrail" class="banner-warn" style="display: none"></div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <span class="kpi-label">24h Volume</span>
+              <span id="spVol24h" class="kpi-val">—</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Open Interest</span>
+              <span id="spOi" class="kpi-val">—</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">OLP APR</span>
+              <span id="spApr" class="kpi-val" style="color: var(--up)">—</span>
+            </div>
+          </div>
+
+          <div class="col" style="gap: 4px">
+            <div class="row between muted">
+              <span id="spLongPct">Long 50%</span>
+              <span id="spFunding">Funding 0.0000%/h</span>
+              <span id="spShortPct">Short 50%</span>
+            </div>
+            <div style="height: 6px; border-radius: 999px; background: var(--down); overflow: hidden">
+              <div id="spSkewBar" style="width: 50%; height: 100%; background: var(--up); transition: width 0.25s ease"></div>
+            </div>
+          </div>
+
+          <!-- 0-Gas Built-in Quick Order Ticket -->
+          <div id="spQuickTradeBox" class="col" style="gap: 8px; padding: 9px; border-radius: 8px; background: var(--bg-soft); border: 1px solid var(--line)">
+            <div class="row between">
+              <b style="font-size: 12px; color: var(--accent)">⚡ 0-Gas Quick Order (~250ms)</b>
+              <span id="spQuickVaultAvail" class="muted">Vault: —</span>
+            </div>
+
+            <div id="spPairPromptRow" class="col" style="gap: 6px; display: none">
+              <span class="muted">Authorize a scoped TradingSession once (on-chain contract blocks withdrawals) to trade 0-Gas in the Side Panel with zero wallet popups.</span>
+              <button id="spStartPairBtn" type="button" class="btn">⚡ 1-Click Enable 0-Gas Trading</button>
+            </div>
+
+            <div id="spOrderControls" class="col" style="gap: 7px">
+              <div class="row" style="gap: 6px">
+                <div class="col" style="flex: 1; gap: 3px">
+                  <span class="muted">Margin (USDC)</span>
+                  <input id="spMarginInput" type="number" min="10" step="10" value="50" />
+                </div>
+                <div class="col" style="flex: 1; gap: 3px">
+                  <span class="muted">Leverage (<span id="spMaxLevHint">50x</span>)</span>
+                  <input id="spLevInput" type="number" min="1" max="50" step="1" value="10" />
+                </div>
+              </div>
+
+              <div class="row between" style="gap: 4px; flex-wrap: wrap">
+                <div class="row" style="gap: 4px">
+                  <button type="button" class="btn-outline btn-xs sp-margin-chip" data-usdc="20">$20</button>
+                  <button type="button" class="btn-outline btn-xs sp-margin-chip active" data-usdc="50">$50</button>
+                  <button type="button" class="btn-outline btn-xs sp-margin-chip" data-usdc="100">$100</button>
+                  <button type="button" class="btn-outline btn-xs sp-margin-chip" data-usdc="250">$250</button>
+                </div>
+                <div class="row" style="gap: 4px">
+                  <button type="button" class="btn-outline btn-xs sp-lev-chip" data-lev="5">5x</button>
+                  <button type="button" class="btn-outline btn-xs sp-lev-chip active" data-lev="10">10x</button>
+                  <button type="button" class="btn-outline btn-xs sp-lev-chip" data-lev="20">20x</button>
+                  <button type="button" class="btn-outline btn-xs sp-lev-chip" data-lev="50">50x</button>
+                </div>
+              </div>
+
+              <details>
+                <summary class="muted" style="cursor: pointer; user-select: none">Optional Take-Profit / Stop-Loss Trigger (USD)</summary>
+                <div class="row" style="gap: 6px; margin-top: 6px">
+                  <input id="spTpInput" type="number" step="any" placeholder="Take-Profit TP ($)" />
+                  <input id="spSlInput" type="number" step="any" placeholder="Stop-Loss SL ($)" />
+                </div>
+              </details>
+
+              <div class="row" style="gap: 8px">
+                <button id="spLongBtn" type="button" class="btn-up" style="flex: 1">⚡ 0-Gas Long</button>
+                <button id="spShortBtn" type="button" class="btn-down" style="flex: 1">⚡ 0-Gas Short</button>
+              </div>
+            </div>
+
+            <div id="spExecFeedback" style="display: none"></div>
+          </div>
+
+          <div class="row" style="gap: 6px; flex-wrap: wrap">
+            <button id="spPopupTradeBtn" type="button" class="btn-outline" style="flex: 1">Wallet Popup</button>
+            <button id="spTabTradeBtn" type="button" class="btn-outline" style="flex: 1">Full Terminal ↗</button>
+            <button id="spShareRefBtn" type="button" class="btn-outline" style="flex: 1">🔗 Share Referral</button>
+          </div>
+
+          <div class="col" style="gap: 5px; padding-top: 7px; border-top: 1px solid var(--line)">
+            <div class="row between">
+              <span class="muted">AI Agent Prompt (for ours-mcp)</span>
+              <button id="spCopyPromptBtn" type="button" class="btn-outline btn-xs">Copy Prompt</button>
+            </div>
+            <code id="spPromptPreview" class="muted" style="display: block; padding: 6px 8px; border-radius: 6px; background: var(--bg-soft); border: 1px solid var(--line); word-break: break-all"></code>
+          </div>
+        </section>
+
+        <section class="card col" style="gap: 8px">
+          <div class="row between">
+            <b>My Live Positions &amp; 1-Click Rescue</b>
+            <span id="spVaultInfo" class="muted">Vault: —</span>
+          </div>
+          <div id="spPositions" class="col">
+            <span class="muted">Connect a wallet or enable a 0-Gas session to monitor live positions</span>
+          </div>
+        </section>
+
+        <section id="spRewardsCard" class="card col" style="gap: 6px; display: none">
+          <div class="row between">
+            <b>Claimable Dividends · Mining · Funding</b>
+            <button id="spOpenClaimBtn" type="button" class="btn-outline btn-xs">Claim ↗</button>
+          </div>
+          <div id="spRewardsSummary" class="muted"></div>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="./sidepanel.js"></script>
+  </body>
+</html>

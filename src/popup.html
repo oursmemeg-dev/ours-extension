@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>OURS Radar</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="popup-wrap">
+      <header class="row between">
+        <div class="row" style="gap: 6px">
+          <span class="brand">⚡ OURS RADAR</span>
+          <span id="envBadge" class="tag">Mainnet</span>
+        </div>
+        <div class="row" style="gap: 5px">
+          <button id="openTerminalBtn" type="button" class="btn-outline btn-xs">Side Panel</button>
+          <button id="refreshBtn" type="button" class="btn-outline btn-xs">Refresh</button>
+        </div>
+      </header>
+
+      <section class="kpi-grid">
+        <div class="kpi">
+          <span class="kpi-label">Vault Avail USDC</span>
+          <span id="vaultUsdc" class="kpi-val">—</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Unrealized PnL</span>
+          <span id="netPnl" class="kpi-val">—</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">0-Gas Session</span>
+          <span id="sessionState" class="kpi-val">—</span>
+        </div>
+      </section>
+
+      <!-- 1-Click Pairing / Active Session Card -->
+      <section id="sessionBannerCard" class="card col" style="gap: 7px; border-color: rgba(255, 210, 31, 0.45)">
+        <div class="row between">
+          <b id="sessionBannerTitle" style="font-size: 12.5px">⚡ Enable 0-Gas Side Panel Trading</b>
+          <span id="walletShortTag" class="muted">Disconnected</span>
+        </div>
+        <span id="sessionBannerDesc" class="muted">No manual address or API key copy-paste: sign once on web to auto-sync your wallet and unlock ~250ms 0-Gas orders &amp; liquidation rescue.</span>
+        <div class="row" style="gap: 6px; flex-wrap: wrap">
+          <button id="oneClickPairBtn" type="button" class="btn" style="flex: 2">⚡ 1-Click Connect &amp; Pair 0-Gas</button>
+          <button id="pauseLocalBtn" type="button" class="btn-outline btn-xs" style="display: none">Pause Local</button>
+          <button id="killSessionBtn" type="button" class="btn-outline btn-xs btn-danger">Revoke On-Chain</button>
+        </div>
+        <div id="popupActionMsg" style="display: none"></div>
+      </section>
+
+      <!-- Claimable Dividend / LossMining / Funding Summary -->
+      <section id="rewardsCard" class="card col" style="gap: 6px; display: none">
+        <div class="row between">
+          <b>🎁 Claimable Dividends · Mining · Funding</b>
+          <button id="claimNowBtn" type="button" class="btn-outline btn-xs">Claim Now ↗</button>
+        </div>
+        <div id="rewardsText" class="muted"></div>
+      </section>
+
+      <section class="card col">
+        <div class="row between">
+          <b>Live Positions &amp; Liquidation Radar</b>
+          <span id="posCount" class="muted">0 positions</span>
+        </div>
+        <div id="posList" class="col">
+          <span class="muted">Click "1-Click Connect &amp; Pair 0-Gas" above or sync your wallet on web to start monitoring</span>
+        </div>
+      </section>
+
+      <section class="card col">
+        <div class="row between">
+          <b>Quick Side Panel Markets</b>
+          <span class="muted">Shortcut Alt+O</span>
+        </div>
+        <div id="quickMarkets" class="market-pills" aria-live="polite">
+          <span class="muted">Loading markets…</span>
+        </div>
+      </section>
+
+      <details class="card">
+        <summary style="cursor: pointer; font-weight: 600; font-size: 12px">Advanced &amp; Manual Settings (No Main Private Key · Local Only)</summary>
+        <div class="col" style="margin-top: 10px; gap: 8px">
+          <label class="col">
+            <span class="muted">Network</span>
+            <select id="envSelect">
+              <option value="mainnet">BSC Mainnet (56)</option>
+              <option value="testnet">BSC Testnet (97)</option>
+            </select>
+          </label>
+          <label class="col">
+            <span class="muted">Watched Wallet Address (0x..., auto-synced from web)</span>
+            <input id="walletInput" placeholder="0x..." spellcheck="false" autocomplete="off" />
+          </label>
+          <label class="col">
+            <span class="muted">Read-Only API Key (mpk_..., optional)</span>
+            <input id="apiKeyInput" type="password" placeholder="mpk_..." spellcheck="false" autocomplete="off" />
+          </label>
+          <label class="col">
+            <span class="muted">Manual Pairing Token (ours_pair_v1_..., optional fallback)</span>
+            <div class="row" style="gap: 5px">
+              <input id="pairTokenInput" placeholder="ours_pair_v1_..." spellcheck="false" autocomplete="off" />
+              <button id="importTokenBtn" type="button" class="btn-outline btn-xs">Import</button>
+            </div>
+          </label>
+          <label class="row" style="cursor: pointer">
+            <input id="radarToggle" type="checkbox" checked style="width: auto" />
+            <span class="muted">Enable X / DexScreener / GMGN / TradingView radar &amp; anti-sell guard</span>
+          </label>
+          <div class="row" style="gap: 6px">
+            <button id="saveBtn" type="button" class="btn" style="flex: 1">Save Settings</button>
+            <button id="pairAgentBtn" type="button" class="btn-outline">Open /agent ↗</button>
+          </div>
+          <span id="saveMsg" class="muted"></span>
+        </div>
+      </details>
+    </main>
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>
